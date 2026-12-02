@@ -1,15 +1,28 @@
 class Solution {
-    public int numSquares(int n) {
-        int[] dp = new int[n + 1];
-
-        for (int i = 1; i <= n; i++) {
-            dp[i] = i; // maximum case: 1^2 + 1^2 + ...
-
-            for (int j = 1; j * j <= i; j++) {
-                dp[i] = Math.min(dp[i], dp[i - j * j] + 1);
-            }
+    int[] dp;
+    int helper(int n){
+        if(n == 0){
+            return 0;
         }
 
-        return dp[n];
+        if(dp[n] != -1){
+            return dp[n];
+        }
+
+        int min = Integer.MAX_VALUE;
+
+        for(int i=1; i*i<=n; i++){
+            int result = 1 + helper(n-i*i);
+            min = Math.min(min,result);
+        }
+        return dp[n] = min;
+    }
+    public int numSquares(int n) {
+
+        dp = new int[n+1];
+
+        Arrays.fill(dp,-1);
+
+        return helper(n);
     }
 }

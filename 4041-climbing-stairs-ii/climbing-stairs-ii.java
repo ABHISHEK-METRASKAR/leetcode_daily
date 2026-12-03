@@ -1,38 +1,44 @@
+
+import java.util.Arrays;
+
 class Solution {
-    public int climbStairs(int n, int[] costs) {
-        int[] dp = new int[n + 1];
 
-        // dp[0] = 0 by default
+    int[] dp;
 
-        for (int i = 1; i <= n; i++) {
+    int helper(int n, int[] costs) {
 
-            dp[i] = Integer.MAX_VALUE;
-
-            // Jump from i - 1
-            if (i - 1 >= 0) {
-                dp[i] = Math.min(
-                    dp[i],
-                    dp[i - 1] + costs[i - 1] + 1
-                );
-            }
-
-            // Jump from i - 2
-            if (i - 2 >= 0) {
-                dp[i] = Math.min(
-                    dp[i],
-                    dp[i - 2] + costs[i - 1] + 4
-                );
-            }
-
-            // Jump from i - 3
-            if (i - 3 >= 0) {
-                dp[i] = Math.min(
-                    dp[i],
-                    dp[i - 3] + costs[i - 1] + 9
-                );
-            }
+        if (n == 0) {
+            return 0;
         }
 
-        return dp[n];
+        if (dp[n] != -1) {
+            return dp[n];
+        }
+
+        int one = helper(n - 1, costs)
+                + costs[n - 1] + 1 * 1;
+
+        int two = Integer.MAX_VALUE;
+        int three = Integer.MAX_VALUE;
+
+        if (n >= 2) {
+            two = helper(n - 2, costs)
+                    + costs[n - 1] + 2 * 2;
+        }
+
+        if (n >= 3) {
+            three = helper(n - 3, costs)
+                    + costs[n - 1] + 3 * 3;
+        }
+
+        return dp[n] = Math.min(one, Math.min(two, three));
+    }
+
+    public int climbStairs(int n, int[] costs) {
+
+        dp = new int[n + 1];
+        Arrays.fill(dp, -1);
+
+        return helper(n, costs);
     }
 }

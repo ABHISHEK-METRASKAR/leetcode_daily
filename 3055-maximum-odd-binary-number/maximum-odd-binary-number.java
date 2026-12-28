@@ -3,24 +3,18 @@ class Solution {
         StringBuilder ones = new StringBuilder();
         StringBuilder zeros = new StringBuilder();
 
-        for(int i=0; i<s.length(); i++){
-            if(s.charAt(i) == '1'){
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '1') {
                 ones.append('1');
-            }
-            else{
+            } else {
                 zeros.append('0');
             }
         }
 
-        if(ones.length() == 1){
-            return zeros.append('1').toString();
-        }
-        else{
-            ones.deleteCharAt(0);
-            ones.append(zeros.append('1'));
-        }
+        ones.deleteCharAt(0);
 
-        
+        ones.append(zeros);
+        ones.append('1');
 
         return ones.toString();
     }
